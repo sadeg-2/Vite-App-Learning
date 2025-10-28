@@ -1,10 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css'
 import { Card } from './Card';
 import Navbar from './Navbar'
 
 
 function App() {
+  const [counter,setCounter] = useState(0);
+
+  const increment = ()=>{
+    setCounter(prev => {
+        prev = prev+1;// here we can detect the current snap shot and get the value
+        return prev ;
+    })
+  }
+  const doubleCounter = counter * 2 // derived state
+
+  
   const [pageContent,setPageContent] = useState({
     navbarItems:[
       {id:1,title:"Home",href:"/"},
@@ -18,15 +29,17 @@ function App() {
     value:true,
   });
 
+  useEffect(()=>{
+    console.log("run on init and when show card")
+  },[showCard])
+
   function hideCard()  {
       setShowCard({
         title:showCard.value?"show Card":"hide Card",
         value:!showCard.value
       })
   }
-  const parentChange = () =>{
-    pageContent.navbarItems.push({id:4,title:"adsf",href:"/adf"}) 
-  }
+
   const changePageTitle = ()=>{
     setPageContent(
 {
@@ -41,12 +54,14 @@ function App() {
       <Navbar links={pageContent.navbarItems}/>
       <h1>{pageContent.pageTitle}</h1>
       {showCard.value && <Card>
-          <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Delectus natus quasi distinctio excepturi praesentium harum deserunt dolore pariatur est veniam voluptatum, iusto tempore quisquam rerum asperiores, quam laborum ipsa nesciunt?</h2>
+          counter : <h2>{counter}</h2>
+          double : <h2>{doubleCounter}</h2>
+
       </Card>}
       <button onClick={hideCard}>{showCard.title}</button>
       
       <button onClick={changePageTitle}> Change Title</button>
-      <button onClick={parentChange}>parent Changed</button>
+      <button onClick={increment}>increment</button>
     </main>
   )
 }
