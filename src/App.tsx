@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './App.css'
 import { Card } from './Card';
 import Navbar from './Navbar'
+import HideableCard from './HideableCard';
 
 
 function App() {
@@ -14,7 +15,6 @@ function App() {
     })
   }
   const doubleCounter = counter * 2 // derived state
-
   
   const [pageContent,setPageContent] = useState({
     navbarItems:[
@@ -53,11 +53,12 @@ function App() {
     <main>
       <Navbar links={pageContent.navbarItems}/>
       <h1>{pageContent.pageTitle}</h1>
-      {showCard.value && <Card>
+      { <Card>
           counter : <h2>{counter}</h2>
           double : <h2>{doubleCounter}</h2>
 
       </Card>}
+      {showCard.value && <HideableCard/>}
       <button onClick={hideCard}>{showCard.title}</button>
       
       <button onClick={changePageTitle}> Change Title</button>
