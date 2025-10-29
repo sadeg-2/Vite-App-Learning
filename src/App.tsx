@@ -3,6 +3,9 @@ import './App.css'
 import { Card } from './Card';
 import Navbar from './Navbar'
 import HideableCard from './HideableCard';
+import PrevVal from './PrevVal';
+import Transition from './ExpensiveList';
+
 
 
 function App() {
@@ -42,16 +45,16 @@ function App() {
 
   const changePageTitle = ()=>{
     setPageContent(
-{
-      ...pageContent,
-    pageTitle:"Updated One"
-}
+      {
+            ...pageContent,
+          pageTitle:"Updated One"
+      }
     ) 
     
   }
   return (
     <main>
-      <Navbar links={pageContent.navbarItems}/>
+      {/* <Navbar links={pageContent.navbarItems}/>
       <h1>{pageContent.pageTitle}</h1>
       { <Card>
           counter : <h2>{counter}</h2>
@@ -59,10 +62,13 @@ function App() {
 
       </Card>}
       {showCard.value && <HideableCard/>}
+      <PrevVal value={counter}/>
       <button onClick={hideCard}>{showCard.title}</button>
       
       <button onClick={changePageTitle}> Change Title</button>
-      <button onClick={increment}>increment</button>
+      <button onClick={increment}>increment</button> */}
+
+      <Transition/>
     </main>
   )
 }

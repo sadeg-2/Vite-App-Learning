@@ -15,3 +15,8 @@
 
 4. introduce to memory leak:
   - this maybe happen if we make a reference like to the interval that it will keep it in the memory and as the time go make an memory leak so it should clear it in the detsroy side effect to can avoid this senario
+
+5. useRef Hooks
+  - hooks that can make a reference to object to access it across render and can hold the prev value if rerender 
+
+6. useTransition
