@@ -1,21 +1,11 @@
-import './App.css'
+import { useContext } from "react"
+import { ThemeContext } from "./context/ThemeContext"
 
-interface Link {
-    title:string,
-    id:number,
-    href:string
-}
-
-function Navbar({links}:{links:Link[]}) {
-
+export default function Navbar() {
+    const themeContext = useContext(ThemeContext);
   return (
-    <h1>  
-      Test
-      {links.map((items)=>{
-        return <nav>{items.title}</nav>
-      })}
-    </h1>
+    <div>
+        Navbar. {themeContext.theme}
+    </div>
   )
 }
-
-export default Navbar
