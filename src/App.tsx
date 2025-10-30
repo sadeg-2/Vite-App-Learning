@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import './App.css'
 import BigList from './BigList'
 
@@ -15,11 +15,14 @@ function App() {
       return item;
       }
     );},[list])
+  
+    const increment = useCallback(()=>{
+        setCounter(counter+1)
+    },[counter])
   return (
     <main>
       <p>count : {counter}</p>
-      <button onClick={()=>
-        setCounter(counter+1)
+      <button onClick={increment
       }>+</button>
       <BigList list={mappedList}/>
 
